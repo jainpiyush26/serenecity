@@ -39,6 +39,24 @@ Drag to look around, scroll or pinch to zoom.
 | ![Mumbai in a storm](docs/images/mumbai-storm.png) | ![London landmarks](docs/images/landmark.png) |
 | Mumbai in a storm | London landmarks at 3 pm |
 
+### In motion
+
+![A day in Montreal](docs/gifs/day-cycle.gif)
+
+*Time of day: drag the slider to scrub from midnight to midnight.*
+
+![Weather presets in London](docs/gifs/weather.gif)
+
+*Weather: clear, cloudy, fog, rain, snow and storm.*
+
+![Switching city](docs/gifs/cities.gif)
+
+*City: the same view in Montreal, London, Mumbai, Vancouver, Chennai and San Jose.*
+
+![London landmarks up close](docs/gifs/landmarks.gif)
+
+*Landmarks: choose one under **Fly to** to move the camera next to it.*
+
 ## Cities
 
 Indore, Montreal, Mumbai, Milton Keynes, San Jose, London, Bangalore, Nagpur, Pune,
@@ -67,7 +85,7 @@ Add `&focus=0` to start at a city's first landmark.
 | `src/core/shared.js` | Shared uniforms, materials and seeded random |
 | `src/main.js` | Camera, controls and the render loop |
 | `vendor/three/` | three.js r170 (MIT), vendored |
-| `docs/` | README screenshots and the script that regenerates them |
+| `docs/` | README screenshots, GIFs and the script that regenerates them |
 | `update-three.sh` | Checks for and installs a newer three.js |
 
 ## Privacy
@@ -91,7 +109,7 @@ browser to check it still works, then commit.
 
 ## Regenerating the screenshots
 
-The images in `docs/images/` are captured with Playwright. This is only needed when the look changes.
+The images in `docs/images/` and `docs/gifs/` are captured with Playwright. This is only needed when the look changes.
 
 ```bash
 cd docs
@@ -99,3 +117,6 @@ npm install
 npx playwright install chromium
 npm run screenshots
 ```
+
+It renders in software, so expect it to take a few minutes. The GIFs are cuts between fixed views
+rather than filmed camera flights, because software rendering is too slow to film those smoothly.

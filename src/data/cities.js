@@ -119,5 +119,5 @@ export function cityForCoords(lat, lon) {
 export function defaultCityId() {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const match = Object.entries(CITIES).find(([, c]) => c.tz === tz);
-  return match ? match[0] : 'london';
+  return match ? match[0] : 'montreal';
 }

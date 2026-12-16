@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { bake } from '../kit.js';
+import { bake } from '../world/kit.js';
 
 /** A static model, merged for speed. */
 export function model(build) {

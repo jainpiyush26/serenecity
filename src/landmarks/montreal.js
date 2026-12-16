@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, windows, windowsAround, colonnade, pediment, steps, clockFace, archWindow, bake } from '../kit.js';
-import { seededRandom } from '../shared.js';
+import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, windows, windowsAround, colonnade, pediment, steps, clockFace, archWindow, bake } from '../world/kit.js';
+import { seededRandom } from '../core/shared.js';
 import { model, landmark } from './common.js';
 
 function olympicStadium() {

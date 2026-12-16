@@ -1,6 +1,6 @@
 // Toronto, Vancouver, San Jose and Milton Keynes.
 import * as THREE from 'three';
-import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, archedWall, archWindow, windows, windowsAround, colonnade, pediment, steps } from '../kit.js';
+import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, archedWall, archWindow, windows, windowsAround, colonnade, pediment, steps } from '../world/kit.js';
 import { model, landmark } from './common.js';
 
 // ---------- Toronto ----------

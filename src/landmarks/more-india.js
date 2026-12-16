@@ -1,6 +1,6 @@
 // Further landmarks for Indore, Mumbai, Bangalore, Nagpur, Pune and Chennai.
 import * as THREE from 'three';
-import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, onionDome, chhatri, archedWall, archWindow, windows, windowsAround, colonnade, pediment, steps, clockFace } from '../kit.js';
+import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, onionDome, chhatri, archedWall, archWindow, windows, windowsAround, colonnade, pediment, steps, clockFace } from '../world/kit.js';
 import { model, landmark } from './common.js';
 
 const GOLD = 0xd9ab36;

@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CITIES, cityForCoords, defaultCityId } from './cities.js';
-import { buildCity } from './city.js';
-import { createSky, sunPosition } from './sky.js';
-import { createWeatherEffects, fetchWeather, PRESETS } from './weather.js';
-import { uniforms } from './shared.js';
+import { CITIES, cityForCoords, defaultCityId } from './data/cities.js';
+import { buildCity } from './world/city.js';
+import { createSky, sunPosition } from './environment/sky.js';
+import { createWeatherEffects, fetchWeather, PRESETS } from './environment/weather.js';
+import { uniforms } from './core/shared.js';
 
 const $ = (id) => document.getElementById(id);
 const WEATHER_REFRESH_MS = 15 * 60 * 1000;

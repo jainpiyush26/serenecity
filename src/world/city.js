@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { uniforms, lambert, add, seededRandom } from './shared.js';
+import { uniforms, lambert, add, seededRandom } from '../core/shared.js';
 import { gableGeometry, setNightGlow } from './kit.js';
 import { crownGeometry, pineGeometry, palmGeometry, car, doubleDecker, bus, rickshaw, boat } from './props.js';
-import { landmarksFor } from './landmarks/index.js';
+import { landmarksFor } from '../landmarks/index.js';
 
 const BLOCK = 12; // distance between road centres
 const ROAD = 3;

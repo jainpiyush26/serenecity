@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mat, glass, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, windows, windowsAround, colonnade, pediment, steps, clockFace, archWindow, bake } from '../kit.js';
+import { mat, glass, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, windows, windowsAround, colonnade, pediment, steps, clockFace, archWindow, bake } from '../world/kit.js';
 import { model, landmark } from './common.js';
 
 const HONEY = 0xcfae72;

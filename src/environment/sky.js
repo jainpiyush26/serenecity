@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { uniforms } from './shared.js';
+import { uniforms } from '../core/shared.js';
 
 const RAD = Math.PI / 180;
 

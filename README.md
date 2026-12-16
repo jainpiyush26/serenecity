@@ -29,13 +29,15 @@ Add `&focus=0` to start at a city's first landmark.
 
 | File | What it does |
 |---|---|
-| `src/cities.js` | City profiles and nearest-city lookup |
+| `css/style.css` | Page and control panel styles |
+| `src/data/cities.js` | City profiles and nearest-city lookup |
 | `src/landmarks/` | Landmark models for each city |
-| `src/kit.js` | Modelling helpers: arches, domes, spires, windows |
-| `src/city.js` | Generates buildings, water, hills, roads and traffic |
-| `src/props.js` | Trees, vehicles and boats |
-| `src/sky.js` | Sun position, sky colours, lighting, stars |
-| `src/weather.js` | Live weather and rain, snow, cloud effects |
+| `src/world/kit.js` | Modelling helpers: arches, domes, spires, windows |
+| `src/world/city.js` | Generates buildings, water, hills, roads and traffic |
+| `src/world/props.js` | Trees, vehicles and boats |
+| `src/environment/sky.js` | Sun position, sky colours, lighting, stars |
+| `src/environment/weather.js` | Live weather and rain, snow, cloud effects |
+| `src/core/shared.js` | Shared uniforms, materials and seeded random |
 | `src/main.js` | Camera, controls and the render loop |
 
 ## Privacy

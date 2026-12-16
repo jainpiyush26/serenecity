@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { uniforms, lambert } from './shared.js';
+import { uniforms, lambert } from '../core/shared.js';
 
 // What each kind of weather looks like. Values are 0–1.
 export const PRESETS = {

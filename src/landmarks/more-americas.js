@@ -1,6 +1,6 @@
 // Further landmarks for Montreal, Toronto, Vancouver and San Jose.
 import * as THREE from 'three';
-import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, archWindow, windows, windowsAround, colonnade, pediment, steps, clockFace, bake } from '../kit.js';
+import { mat, glass, bright, put, block, drum, spire, ball, pyramid, gable, strut, path, dome, archWindow, windows, windowsAround, colonnade, pediment, steps, clockFace, bake } from '../world/kit.js';
 import { model, landmark } from './common.js';
 
 // ---------- Montreal ----------

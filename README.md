@@ -2,6 +2,8 @@
 
 A calm low-poly cityscape in three.js that follows the real time and weather where you are.
 
+**Live demo:** <https://jainpiyush26.github.io/serenecity/>
+
 ## Run it
 
 ```bash

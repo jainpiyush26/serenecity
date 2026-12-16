@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { uniforms } from '../core/shared.js';
+import { quality } from '../core/quality.js';
 
 const RAD = Math.PI / 180;
 
@@ -84,7 +85,7 @@ export function createSky(scene) {
 
   const sun = new THREE.DirectionalLight(0xffffff, 2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.mapSize.set(quality.shadowMapSize, quality.shadowMapSize);
   Object.assign(sun.shadow.camera, { left: -135, right: 135, top: 135, bottom: -135, near: 10, far: 480 });
   sun.shadow.bias = -0.0005;
   sun.shadow.normalBias = 0.5;

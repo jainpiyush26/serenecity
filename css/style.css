@@ -2,12 +2,15 @@
 
 body {
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   background: #131c38;
   font: 14px/1.4 system-ui, sans-serif;
   color: #fff;
 }
 
 canvas { display: block; touch-action: none; }
+#panel, #labels { user-select: none; -webkit-user-select: none; }
 
 #panel {
   position: fixed;
@@ -15,6 +18,7 @@ canvas { display: block; touch-action: none; }
   left: 16px;
   width: 232px;
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: auto;
   padding: 16px;
   border-radius: 16px;
@@ -63,6 +67,41 @@ input[type='range'] { accent-color: #ffd9a0; }
 #toggle { margin-top: 12px; font-size: 12px; }
 .collapsed #controls { display: none; }
 
+/* Phones: a compact bottom sheet, bigger touch targets, no iOS zoom-on-focus. */
+@media (pointer: coarse) {
+  select, button { min-height: 40px; font-size: 16px; }
+  input[type='range'] { height: 32px; }
+  .check { min-height: 32px; }
+  .check input { width: 20px; height: 20px; }
+  #labels button { height: 26px; font-size: 12px; }
+}
+
 @media (max-width: 520px) {
-  #panel { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; max-height: 60vh; }
+  #panel {
+    top: auto;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 50vh;
+    max-height: 50dvh;
+    padding: 12px 14px;
+    overscroll-behavior: contain;
+  }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  #clock { font-size: 24px; }
+  #controls { margin-top: 10px; }
+  .collapsed #toggle { margin-top: 8px; }
+}
+
+/* Landscape phones are short: put the panel back at the side and keep it small. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #panel {
+    top: max(8px, env(safe-area-inset-top));
+    bottom: auto;
+    left: max(8px, env(safe-area-inset-left));
+    right: auto;
+    width: 220px;
+    max-height: calc(100dvh - 16px);
+  }
 }

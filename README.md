@@ -57,6 +57,15 @@ Drag to look around, scroll or pinch to zoom.
 
 *Landmarks: choose one under **Fly to** to move the camera next to it.*
 
+## On phones
+
+The app picks a lighter rendering tier on touch screens under about 820 px: a smaller shadow map,
+no antialiasing, a lower pixel ratio, half the rain and snow, and at most 8 landmark names at a time.
+Use `?quality=high` or `?quality=low` to override it. Rendering pauses while the tab is hidden.
+
+The controls become a bottom sheet. Tick **Hide controls after changing city** to tuck them away
+whenever you switch city (on by default on touch screens, off on desktop, and remembered).
+
 ## Cities
 
 Indore, Montreal, Mumbai, Milton Keynes, San Jose, London, Bangalore, Nagpur, Pune,
@@ -69,6 +78,7 @@ with your own sun and weather.
 
 `weather` is one of `clear`, `cloudy`, `fog`, `rain`, `snow`, `storm`.
 Add `&focus=0` to start at a city's first landmark.
+Add `&quality=low` or `&quality=high` to force a rendering tier.
 
 ## Files
 
@@ -83,6 +93,7 @@ Add `&focus=0` to start at a city's first landmark.
 | `src/environment/sky.js` | Sun position, sky colours, lighting, stars |
 | `src/environment/weather.js` | Live weather and rain, snow, cloud effects |
 | `src/core/shared.js` | Shared uniforms, materials and seeded random |
+| `src/core/quality.js` | Picks the rendering tier (phone or desktop) |
 | `src/main.js` | Camera, controls and the render loop |
 | `vendor/three/` | three.js r170 (MIT), vendored |
 | `docs/` | README screenshots, GIFs and the script that regenerates them |

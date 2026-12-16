@@ -5,15 +5,16 @@ import { buildCity } from './world/city.js';
 import { createSky, sunPosition } from './environment/sky.js';
 import { createWeatherEffects, fetchWeather, PRESETS } from './environment/weather.js';
 import { uniforms } from './core/shared.js';
+import { quality } from './core/quality.js';
 
 const $ = (id) => document.getElementById(id);
 const WEATHER_REFRESH_MS = 15 * 60 * 1000;
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias, powerPreference: 'high-performance' });
+renderer.setPixelRatio(quality.pixelRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = quality.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -31,15 +32,19 @@ controls.maxPolarAngle = Math.PI / 2 - 0.06;
 controls.autoRotateSpeed = 0.25;
 
 function frameCamera() {
-  camera.aspect = innerWidth / innerHeight;
+  const width = innerWidth;
+  const height = visualViewport?.height ?? innerHeight;
+  camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
+  renderer.setSize(width, height);
 }
 // stand further back on narrow screens
 const startDistance = innerWidth < innerHeight ? 250 : 160;
 const homeTarget = controls.target.clone();
 camera.position.set(0.3, 0.38, 0.86).normalize().multiplyScalar(startDistance).add(homeTarget);
 addEventListener('resize', frameCamera);
+addEventListener('orientationchange', frameCamera);
+visualViewport?.addEventListener('resize', frameCamera);
 frameCamera();
 
 // drift slowly when nobody has touched the view for a while
@@ -88,17 +93,23 @@ function placeLabels() {
   const taken = [$('panel').getBoundingClientRect()];
   // nearest first, so closer labels win when two would overlap
   const ordered = [...labels].sort((a, b) => camera.position.distanceToSquared(a.mark.top) - camera.position.distanceToSquared(b.mark.top));
+  let shown = 0;
   for (const { mark, el } of ordered) {
+    if (shown >= quality.maxLabels) {
+      el.style.visibility = 'hidden';
+      continue;
+    }
     projected.copy(mark.top).project(camera);
     const x = ((projected.x + 1) / 2) * innerWidth;
     const y = ((1 - projected.y) / 2) * innerHeight;
     const w = el.offsetWidth || 120;
+    const h = el.offsetHeight || 22;
     // if the name would cover another, try nudging it up or down
     let box = null;
     for (const level of [0, 1, 2, -1, 3, -2]) {
       if (!showLabels || projected.z >= 1) break;
-      const bottom = y - level * 25;
-      const candidate = { left: x - w / 2, right: x + w / 2, top: bottom - 23, bottom };
+      const bottom = y - level * (h + 3);
+      const candidate = { left: x - w / 2, right: x + w / 2, top: bottom - h, bottom };
       const onScreen = candidate.left > 0 && candidate.right < innerWidth && candidate.top > 0 && bottom < innerHeight;
       const clash = taken.some((o) => candidate.left < o.right && candidate.right > o.left && candidate.top < o.bottom && candidate.bottom > o.top);
       if (onScreen && !clash) {
@@ -110,6 +121,7 @@ function placeLabels() {
     if (box) {
       el.style.transform = `translate(${box.left}px, ${box.top}px)`;
       taken.push(box);
+      shown++;
     }
   }
 }
@@ -249,11 +261,27 @@ $('landmarks').addEventListener('change', (e) => {
   else viewLandmark(model.landmarks[e.target.value]);
 });
 $('show-labels').addEventListener('change', (e) => (showLabels = e.target.checked));
-$('toggle').addEventListener('click', () => {
-  const hidden = $('panel').classList.toggle('collapsed');
+function setCollapsed(hidden) {
+  $('panel').classList.toggle('collapsed', hidden);
   $('toggle').textContent = hidden ? 'Show controls' : 'Hide controls';
   $('toggle').setAttribute('aria-expanded', String(!hidden));
+}
+$('toggle').addEventListener('click', () => {
+  setCollapsed(!$('panel').classList.contains('collapsed'));
 });
+
+// Optionally tuck the controls away after the user changes city, so the scene is visible.
+const AUTO_COLLAPSE_KEY = 'serene-city:autoCollapse';
+const store = {
+  get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
+  set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* private mode */ } },
+};
+const saved = store.get(AUTO_COLLAPSE_KEY);
+$('auto-collapse').checked = saved === null ? matchMedia('(pointer: coarse)').matches : saved === '1';
+$('auto-collapse').addEventListener('change', (e) => store.set(AUTO_COLLAPSE_KEY, e.target.checked ? '1' : '0'));
+const collapseAfterCityChange = () => $('auto-collapse').checked && setCollapsed(true);
+$('city').addEventListener('change', collapseAfterCityChange);
+$('locate').addEventListener('click', collapseAfterCityChange);
 
 // URL options for previewing, e.g. ?city=london&time=18.5&weather=rain
 const params = new URLSearchParams(location.search);
@@ -278,7 +306,9 @@ const clock = new THREE.Clock();
 let elapsed = 0;
 let snowCover = null;
 
+let frame = 0;
 renderer.setAnimationLoop(() => {
+  if (document.hidden) return clock.getDelta(); // nothing to draw; discard the gap so dt does not jump
   const dt = Math.min(clock.getDelta(), 0.05);
   elapsed += dt;
   uniforms.uTime.value = elapsed;
@@ -298,5 +328,5 @@ renderer.setAnimationLoop(() => {
   }
   controls.update();
   renderer.render(scene, camera);
-  placeLabels();
+  if (frame++ % quality.labelEvery === 0) placeLabels();
 });

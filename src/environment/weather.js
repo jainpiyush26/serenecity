@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { quality } from '../core/quality.js';
 import { uniforms, lambert } from '../core/shared.js';
 
 // What each kind of weather looks like. Values are 0–1.
@@ -107,8 +108,8 @@ function particles(count, isRain) {
 }
 
 export function createWeatherEffects(scene) {
-  const rain = particles(4000, true);
-  const snow = particles(3500, false);
+  const rain = particles(Math.round(4000 * quality.particleScale), true);
+  const snow = particles(Math.round(3500 * quality.particleScale), false);
   scene.add(rain.object, snow.object);
 
   const cloudMaterial = lambert(0xffffff, { transparent: true, opacity: 0.92, emissive: 0x333a44 });

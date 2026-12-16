@@ -4,6 +4,8 @@ A calm low-poly cityscape in three.js that follows the real time and weather whe
 
 **Live demo:** <https://jainpiyush26.github.io/serenecity/>
 
+![Montreal at dusk](docs/images/hero.png)
+
 ## Run it
 
 ```bash
@@ -13,6 +15,29 @@ python3 -m http.server 8000
 Then open <http://localhost:8000>. It needs an internet connection for live weather only. three.js is bundled in `vendor/`.
 
 Drag to look around, scroll or pinch to zoom. Click a landmark's name (or use **Fly to**) to see it up close.
+
+## A quick tour
+
+<img src="docs/images/controls.png" alt="The control panel" align="right" width="200">
+
+The panel at the top left controls the scene:
+
+- **Fly to** jumps the camera to a landmark. Choose *Whole city* to come back out.
+- **City** switches between the twelve cities. **Use my location** goes back to the city nearest you.
+- **Weather** is *Live* by default. Pick a preset to see clear, cloudy, fog, rain, snow or storm anywhere.
+- **Time of day** scrubs the sun and sky. **Back to now** returns to the real local time.
+- **Show names** toggles the landmark labels. **Hide controls** collapses the panel.
+
+Drag to look around, scroll or pinch to zoom.
+
+<br clear="right">
+
+| | |
+|---|---|
+| ![London in the rain](docs/images/london-rain.png) | ![Montreal in snow](docs/images/montreal-snow.png) |
+| London on a rainy evening | Montreal in snow at night |
+| ![Mumbai in a storm](docs/images/mumbai-storm.png) | ![London landmarks](docs/images/landmark.png) |
+| Mumbai in a storm | London landmarks at 3 pm |
 
 ## Cities
 
@@ -42,6 +67,7 @@ Add `&focus=0` to start at a city's first landmark.
 | `src/core/shared.js` | Shared uniforms, materials and seeded random |
 | `src/main.js` | Camera, controls and the render loop |
 | `vendor/three/` | three.js r170 (MIT), vendored |
+| `docs/` | README screenshots and the script that regenerates them |
 | `update-three.sh` | Checks for and installs a newer three.js |
 
 ## Privacy
@@ -62,3 +88,14 @@ three.js is vendored in `vendor/three/` (currently r170).
 The script re-downloads the files the app imports (plus any they import, such as `three.core.js`
 in newer releases), refreshes the license, and updates the version note above. Open the app in a
 browser to check it still works, then commit.
+
+## Regenerating the screenshots
+
+The images in `docs/images/` are captured with Playwright. This is only needed when the look changes.
+
+```bash
+cd docs
+npm install
+npx playwright install chromium
+npm run screenshots
+```

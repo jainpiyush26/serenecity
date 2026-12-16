@@ -191,18 +191,34 @@ const byId = (id) => ({ id, ...CITIES[id] });
 let myLocation = null;
 let userPickedCity = false;
 
+const LOCATION_NOTES = {
+  1: 'Location is blocked for this site. Pick a city above, or allow location in your browser settings.',
+  2: 'Your location could not be determined. Pick a city above.',
+  3: 'Finding your location took too long. Pick a city above.',
+};
+
 function locate() {
-  if (!navigator.geolocation) return ($('note').textContent = 'Location is not available in this browser.');
-  $('note').textContent = 'Finding you…';
-  navigator.geolocation.getCurrentPosition(
-    ({ coords }) => {
-      myLocation = cityForCoords(coords.latitude, coords.longitude);
-      $('note').textContent = '';
-      if (!userPickedCity) showCity(myLocation);
-    },
-    () => ($('note').textContent = 'Location not shared. Pick a city above.'),
-    { timeout: 10000, maximumAge: 3600000 },
-  );
+  const note = $('note');
+  if (!navigator.geolocation || !window.isSecureContext) {
+    note.textContent = 'Location is not available here. Pick a city above.';
+    return;
+  }
+  note.textContent = 'Finding you…';
+  try {
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        myLocation = cityForCoords(coords.latitude, coords.longitude);
+        note.textContent = '';
+        if (!userPickedCity) showCity(myLocation);
+      },
+      (error) => (note.textContent = LOCATION_NOTES[error.code] ?? LOCATION_NOTES[2]),
+      { timeout: 10000, maximumAge: 3600000 },
+    );
+  } catch (error) {
+    // Blocked by a permissions policy (for example inside an iframe).
+    console.warn(error);
+    note.textContent = 'Location is not available here. Pick a city above.';
+  }
 }
 
 for (const [id, c] of Object.entries(CITIES)) $('city').add(new Option(c.name, id));

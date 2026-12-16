@@ -5,7 +5,7 @@ See `README.md` for features and the file layout.
 
 ## Working notes
 
-- Plain ES modules, no build step. three.js loads from a CDN.
+- Plain ES modules, no build step. three.js is vendored in `vendor/three/` (see README to update).
 - Run with `python3 -m http.server 8000` and open <http://localhost:8000>.
 - Preview a scene with `?city=london&time=18.5&weather=rain` (add `&focus=0` to start at a landmark).
 - Hard refresh (Cmd+Shift+R) after changes, as the browser can cache old modules.

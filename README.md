@@ -68,8 +68,8 @@ whenever you switch city (on by default on touch screens, off on desktop, and re
 
 ## Cities
 
-Indore, Montreal, Mumbai, Milton Keynes, San Jose, London, Bangalore, Nagpur, Pune,
-Vancouver, Toronto, Chennai. If you are more than 80 km from all of them you get a generic town
+Bangalore, Chennai, Indore, London, Melbourne, Milton Keynes, Montreal, Mumbai, Nagpur,
+Pune, San Jose, Toronto, Vancouver. If you are more than 80 km from all of them you get a generic town
 with your own sun and weather.
 
 ## Preview options

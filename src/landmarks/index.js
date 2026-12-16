@@ -4,13 +4,17 @@ import london from './london.js';
 import montreal from './montreal.js';
 import * as india from './india.js';
 import * as west from './west.js';
+import { melbourne } from './australia.js';
 import { moreUk } from './more-uk.js';
 import { moreAmericas } from './more-americas.js';
 import { moreIndia } from './more-india.js';
+import { extraIndia } from './extra-india.js';
+import { extraWest } from './extra-west.js';
 
-const MAIN = { london, montreal, ...india, ...west };
+const MAIN = { london, montreal, ...india, ...west, melbourne };
 const MORE = { ...moreUk, ...moreAmericas, ...moreIndia };
+const EXTRA = { ...extraIndia, ...extraWest };
 
 export function landmarksFor(id) {
-  return [...(MAIN[id]?.() ?? []), ...(MORE[id]?.() ?? [])];
+  return [...(MAIN[id]?.() ?? []), ...(MORE[id]?.() ?? []), ...(EXTRA[id]?.() ?? [])];
 }

@@ -16,6 +16,18 @@ export const CITIES = {
     water: 'lake', hills: null, trees: ['round', 'round', 'round', 'palm'], density: 0.68,
     blossom: 0xb48ad1,
   },
+  bareilly: {
+    name: 'Bareilly', lat: 28.37, lon: 79.43, tz: 'Asia/Kolkata',
+    colors: [0xe8d3b0, 0xd9a58c, 0xf0e2c4, 0xc9d3b4, 0xe5b87a],
+    ground: 0xb9b283, height: [3, 13], roofs: 0.05, tanks: true,
+    water: 'river', hills: null, trees: ['round', 'round', 'palm'], density: 0.8,
+  },
+  bolzano: {
+    name: 'Bolzano', lat: 46.5, lon: 11.35, tz: 'Europe/Rome',
+    colors: [0xe8c6a0, 0xe6b58f, 0xf0e2b0, 0xc9d8b0, 0xd9a58c],
+    ground: 0x8fae78, height: [4, 16], roofs: 0.7,
+    water: 'river', hills: 'mountains', hillColor: 0x6f8a68, trees: ['pine', 'pine', 'round'], density: 0.7,
+  },
   chennai: {
     name: 'Chennai', lat: 13.08, lon: 80.27, tz: 'Asia/Kolkata',
     colors: [0xf5ecd7, 0xa8d1d1, 0xf2b8a2, 0xf3d78a, 0xd7e3c0],
@@ -64,6 +76,25 @@ export const CITIES = {
     ground: 0xbfae7e, height: [4, 14], roofs: 0.05, tanks: true,
     water: 'lake', hills: null, trees: ['round'], density: 0.75,
     blossom: 0xf08c2e,
+  },
+  newdelhi: {
+    name: 'New Delhi', lat: 28.61, lon: 77.21, tz: 'Asia/Kolkata',
+    colors: [0xe6c9a0, 0xd9a27a, 0xf0e2c4, 0xcfd8c0, 0xe3b98b],
+    ground: 0xb5ae7c, height: [4, 18], roofs: 0.03, tanks: true,
+    water: 'river', hills: null, trees: ['round', 'round', 'palm'], density: 0.7,
+    blossom: 0xe8602a,
+  },
+  newyork: {
+    name: 'New York', lat: 40.71, lon: -74.01, tz: 'America/New_York',
+    colors: [0xb5654a, 0xc9bfae, 0x9aa5ad, 0xd8d3c8, 0x8d7468],
+    ground: 0x8fa27e, height: [10, 60], roofs: 0.05,
+    water: 'sea', hills: null, trees: ['round'], density: 0.97,
+  },
+  paris: {
+    name: 'Paris', lat: 48.86, lon: 2.35, tz: 'Europe/Paris',
+    colors: [0xe6dcc3, 0xd9cdb0, 0xc9bfa8, 0xeee6d4, 0xb8b2a2],
+    ground: 0x9fb083, height: [6, 24], roofs: 0.5,
+    water: 'river', hills: null, trees: ['round'], density: 0.92,
   },
   pune: {
     name: 'Pune', lat: 18.52, lon: 73.86, tz: 'Asia/Kolkata',

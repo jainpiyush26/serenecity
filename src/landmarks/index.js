@@ -10,10 +10,11 @@ import { moreAmericas } from './more-americas.js';
 import { moreIndia } from './more-india.js';
 import { extraIndia } from './extra-india.js';
 import { extraWest } from './extra-west.js';
+import { newCities } from './new-cities.js';
 
 const MAIN = { london, montreal, ...india, ...west, melbourne };
 const MORE = { ...moreUk, ...moreAmericas, ...moreIndia };
-const EXTRA = { ...extraIndia, ...extraWest };
+const EXTRA = { ...extraIndia, ...extraWest, ...newCities };
 
 export function landmarksFor(id) {
   return [...(MAIN[id]?.() ?? []), ...(MORE[id]?.() ?? []), ...(EXTRA[id]?.() ?? [])];

@@ -468,6 +468,7 @@ export function buildCity(city) {
   const special = city.id === 'london' ? doubleDecker()
     : indian ? rickshaw()
     : city.id === 'toronto' ? bus(0xc62f2f, 0xf2f0ea)
+    : city.id === 'newyork' ? bus(0xf2c230, 0x2a2a2a)
     : bus(0xf0ede4, 0x2f6fae);
   for (let n = 0; n < Math.min(70, lanes.length * 2); n++) {
     const lane = pick(lanes);

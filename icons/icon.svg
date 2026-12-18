@@ -1,25 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#131c38"/>
-      <stop offset="0.6" stop-color="#5b4b8a"/>
-      <stop offset="1" stop-color="#f2a477"/>
+      <stop offset="0" stop-color="#0f1630"/>
+      <stop offset="0.45" stop-color="#4a3f85"/>
+      <stop offset="0.75" stop-color="#d9708a"/>
+      <stop offset="1" stop-color="#ffb877"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3470"/>
+      <stop offset="1" stop-color="#171d3f"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#sky)"/>
-  <circle cx="370" cy="170" r="48" fill="#ffe3b8"/>
-  <g fill="#1a2040">
-    <path d="M40 512V330l50-30 50 30v182z"/>
-    <path d="M150 512V250l45-40 45 40v262z"/>
-    <path d="M250 512V300l40-24 40 24v212z"/>
-    <path d="M340 512V260l50-50 50 50v252z"/>
-    <path d="M430 512V340l42-26v198z"/>
+  <!-- stars -->
+  <g fill="#fff" opacity=".85">
+    <circle cx="70" cy="70" r="3"/><circle cx="150" cy="40" r="2"/><circle cx="230" cy="95" r="2.5"/>
+    <circle cx="300" cy="45" r="2"/><circle cx="440" cy="80" r="3"/><circle cx="480" cy="150" r="2"/>
+    <circle cx="40" cy="160" r="2"/><circle cx="110" cy="130" r="2"/>
   </g>
+  <!-- sun with halo -->
+  <circle cx="350" cy="270" r="170" fill="url(#glow)"/>
+  <circle cx="350" cy="270" r="62" fill="#ffe7bd"/>
+  <!-- faceted distant hills -->
+  <path d="M0 340l90-70 70 45 80-60 90 75 70-50 112 70v162H0z" fill="#6a4f92"/>
+  <path d="M90 270l70 45-40 40zM240 255l90 75-60 25zM400 295l112 70-90 0z" fill="#7d5ea3"/>
+  <!-- back skyline -->
+  <g fill="#3b3470">
+    <path d="M20 400v-80l32-14 32 14v80z"/><path d="M96 400v-110h46v110z"/>
+    <path d="M370 400v-100l30-18 30 18v100z"/><path d="M440 400v-120h50v120z"/>
+  </g>
+  <!-- front buildings: shaded left face, lit right face -->
+  <g>
+    <path d="M52 420V330l38-24v114z" fill="#161b3d"/><path d="M90 420V306l38 24v90z" fill="#232a5a"/>
+    <path d="M150 420V240l40-34v214z" fill="#161b3d"/><path d="M190 420V206l40 34v180z" fill="#2b3370"/>
+    <path d="M190 206l-40 34 40-4z" fill="#3a4490"/>
+    <!-- spire landmark -->
+    <path d="M262 420V320l20-26v126z" fill="#161b3d"/><path d="M282 420V294l20 26v100z" fill="#232a5a"/>
+    <path d="M282 294l-6-96 6-34 6 34-6 96z" fill="#2b3370"/><path d="M282 164l6 34-6 96z" fill="#161b3d" opacity=".6"/>
+    <path d="M330 420V300l34-22v142z" fill="#161b3d"/><path d="M364 420V278l34 22v120z" fill="#2b3370"/>
+    <path d="M420 420V350l30-18v88z" fill="#161b3d"/><path d="M450 420v-88l30 18v70z" fill="#232a5a"/>
+  </g>
+  <!-- windows -->
   <g fill="#ffd98a">
-    <rect x="172" y="280" width="16" height="22"/><rect x="202" y="280" width="16" height="22"/>
-    <rect x="172" y="330" width="16" height="22"/><rect x="202" y="380" width="16" height="22"/>
-    <rect x="368" y="290" width="16" height="22"/><rect x="398" y="340" width="16" height="22"/>
-    <rect x="368" y="390" width="16" height="22"/><rect x="272" y="340" width="16" height="22"/>
-    <rect x="62" y="370" width="16" height="22"/><rect x="102" y="420" width="16" height="22"/>
+    <rect x="166" y="262" width="12" height="18"/><rect x="166" y="304" width="12" height="18"/><rect x="166" y="346" width="12" height="18"/>
+    <rect x="204" y="262" width="12" height="18" opacity=".7"/><rect x="204" y="330" width="12" height="18"/>
+    <rect x="274" y="344" width="9" height="16"/><rect x="274" y="384" width="9" height="16"/>
+    <rect x="342" y="322" width="12" height="18"/><rect x="342" y="372" width="12" height="18"/><rect x="376" y="344" width="12" height="18" opacity=".7"/>
+    <rect x="64" y="350" width="10" height="16"/><rect x="104" y="360" width="10" height="16"/>
+    <rect x="432" y="368" width="10" height="16"/><rect x="462" y="360" width="10" height="16"/>
+  </g>
+  <!-- water with reflection -->
+  <rect y="420" width="512" height="92" fill="url(#water)"/>
+  <ellipse cx="350" cy="446" rx="54" ry="6" fill="#ffd9a0" opacity=".7"/>
+  <ellipse cx="350" cy="466" rx="34" ry="4" fill="#ffd9a0" opacity=".45"/>
+  <ellipse cx="350" cy="484" rx="18" ry="3" fill="#ffd9a0" opacity=".3"/>
+  <g fill="#ffd98a" opacity=".35">
+    <rect x="164" y="432" width="16" height="4"/><rect x="200" y="446" width="16" height="4"/>
+    <rect x="340" y="458" width="16" height="4"/><rect x="60" y="440" width="12" height="4"/>
   </g>
 </svg>

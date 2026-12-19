@@ -4,6 +4,7 @@ import { CITIES, cityForCoords, defaultCityId } from './data/cities.js';
 import { buildCity } from './world/city.js';
 import { createSky, sunPosition } from './environment/sky.js';
 import { createWeatherEffects, fetchWeather, PRESETS } from './environment/weather.js';
+import { linkFor } from './data/landmark-links.js';
 import { uniforms } from './core/shared.js';
 import { quality } from './core/quality.js';
 
@@ -66,7 +67,15 @@ function flyTo(target, distance) {
   flight = { target: target.clone(), position: direction.normalize().multiplyScalar(distance).add(target) };
   lastTouched = performance.now();
 }
-const viewLandmark = (mark) => flyTo(mark.centre, Math.max(34, mark.size * 1.9));
+const viewLandmark = (mark) => {
+  flyTo(mark.centre, Math.max(34, mark.size * 1.9));
+  const { href, label } = linkFor(city.id, mark.name);
+  $('learn-name').textContent = mark.name;
+  $('learn-link').href = href;
+  $('learn-link').textContent = `${label} ↗`;
+  $('learn').hidden = false;
+};
+const hideLearn = () => { $('learn').hidden = true; };
 
 let labels = [];
 let showLabels = true;
@@ -190,6 +199,7 @@ function showCity(next) {
   model = buildCity(city);
   scene.add(model.root);
   listLandmarks();
+  hideLearn();
   flyTo(homeTarget, startDistance);
   live = null;
   weatherStatus = 'loading';
@@ -257,7 +267,7 @@ $('now').addEventListener('click', () => {
   updatePanel();
 });
 $('landmarks').addEventListener('change', (e) => {
-  if (e.target.value === '') flyTo(homeTarget, startDistance);
+  if (e.target.value === '') { flyTo(homeTarget, startDistance); hideLearn(); }
   else viewLandmark(model.landmarks[e.target.value]);
 });
 $('show-labels').addEventListener('change', (e) => (showLabels = e.target.checked));

@@ -67,6 +67,32 @@ input[type='range'] { accent-color: #ffd9a0; }
 #toggle { margin-top: 12px; font-size: 12px; }
 .collapsed #controls { display: none; }
 
+#learn {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 99px;
+  background: rgb(16 22 38 / 0.62);
+  backdrop-filter: blur(10px);
+}
+#learn[hidden] { display: none; }
+#learn-name { font-weight: 500; }
+#learn-link {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#learn-link:hover, #learn-link:focus-visible { background: rgb(255 255 255 / 0.28); }
+
 /* Phones: a compact bottom sheet, bigger touch targets, no iOS zoom-on-focus. */
 @media (pointer: coarse) {
   select, button { min-height: 40px; font-size: 16px; }
@@ -74,9 +100,11 @@ input[type='range'] { accent-color: #ffd9a0; }
   .check { min-height: 32px; }
   .check input { width: 20px; height: 20px; }
   #labels button { height: 26px; font-size: 12px; }
+  #learn-link { padding: 10px 14px; }
 }
 
 @media (max-width: 520px) {
+  #learn { bottom: auto; top: max(8px, env(safe-area-inset-top)); }
   #panel {
     top: auto;
     left: max(8px, env(safe-area-inset-left));

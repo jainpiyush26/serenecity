@@ -126,16 +126,37 @@ function louvre() {
 
 function pompidou() {
   return model((g) => {
-    block(g, 38, 16, 11, 0xd4dadd);
-    for (let x = -18; x <= 18; x += 4.5) block(g, 0.5, 16, 0.5, 0xf2f2f0, x, 0, 5.8);
-    for (const [y, c] of [[3.2, 0x2e6fcf], [8, 0xe8c230], [12.6, 0x2e6fcf]]) {
-      block(g, 38.4, 0.35, 0.35, 0xf2f2f0, 0, y, 5.8);
-      drum(g, 0.45, 0.45, 38, c, 0, y + 0.5, 7, 8).rotation.z = Math.PI / 2;
+    const white = 0xf2f2f0, red = 0xd33a2c, blue = 0x2e6fcf, green = 0x2e9a5a, yellow = 0xe8c230;
+    block(g, 38, 16, 11, 0x9fb4c0);
+    for (const y of [3.2, 6.4, 9.6, 12.8, 16]) block(g, 38.6, 0.45, 11.6, white, 0, y);
+    // the steel frame standing off the front, with its cross bracing
+    for (let x = -19; x <= 19; x += 4.75) {
+      block(g, 0.4, 16.5, 0.4, white, x, 0, 6.5);
+      if (x < 19) for (const [y0, y1] of [[0.3, 16], [16, 0.3]]) strut(g, [x, y0, 6.5], [x + 4.75, y1, 6.5], 0.06, white);
     }
-    for (const [x, c] of [[-14, 0xd33a2c], [-3, 0x2e9a5a], [9, 0xd33a2c], [16, 0xe8c230]]) drum(g, 0.55, 0.55, 15, c, x, 0.5, -6.6, 8);
-    strut(g, [-19, 0.6, 6.6], [-12, 15, 6.6], 0.75, glass);
-    for (const x of [-20, 20]) strut(g, [x, 0.5, 6.6], [x, 15.5, 6.6], 0.18, 0xd33a2c);
-    block(g, 38.6, 0.5, 11.6, 0xe6eaec, 0, 16);
+    // the escalator tube climbing across the front, a flight and a landing per floor
+    let x = -17, y = 0.8;
+    for (let floor = 0; floor < 5; floor++) {
+      const to = [x + 5, y + 3.1];
+      for (const [a, b] of [[[x, y], to], [to, [to[0] + 1.8, to[1]]]]) {
+        strut(g, [a[0], a[1], 7.4], [b[0], b[1], 7.4], 0.7, glass, 10);
+        strut(g, [a[0], a[1] - 0.75, 7.4], [b[0], b[1] - 0.75, 7.4], 0.2, red);
+      }
+      [x, y] = [to[0] + 1.8, to[1]];
+    }
+    // colour-coded services up the back: blue air, green water, yellow power, red lifts
+    [blue, blue, green, yellow, blue, red, green, blue, yellow, red, blue, green].forEach((c, i) => {
+      const px = -17.6 + i * 3.2;
+      const r = c === blue ? 0.9 : 0.55;
+      drum(g, r, r, 17.5, c, px, 0, -6.4, 10);
+      if (c === blue) strut(g, [px, 17.5, -6.4], [px, 17.5, -3], r, c, 10);
+      if (c === red) block(g, 1.8, 2.4, 1.6, red, px, 5 + (i % 3) * 3, -7);
+    });
+    // white funnel vents on the roof
+    for (const px of [-13, -9, 11]) {
+      drum(g, 0.8, 0.8, 2, white, px, 16.4, -1.5, 10);
+      drum(g, 1.2, 0.8, 0.6, white, px, 18.4, -1.5, 10);
+    }
   });
 }
 

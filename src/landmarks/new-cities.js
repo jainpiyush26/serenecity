@@ -548,7 +548,11 @@ function ahichchhatra() {
 function bolzanoCathedral() {
   const g = church({ color: 0xdcc09a, roof: 0xc2573a, nave: 24, width: 11, h: 12, towers: 1, towerH: 18, spireH: 15, spireColor: 0xd8b894, trim: 0xefdcbc });
   // the diamond-patterned roof tiles
-  for (let z = -9; z <= 9; z += 3) for (const s of [-1, 1]) block(g, 11.6, 0.15, 1.1, s > 0 ? 0xe2c14a : 0x3f8f6a, 0, 13.4 + (4 - Math.abs(z) * 0.1) * 0.0, z).scale.y = 0.4;
+  // roof runs y 12 to 16 over a half-width of 5.8; each strip lies on one slope
+  for (let z = -9; z <= 9; z += 3) for (const s of [-1, 1]) {
+    const colour = (z / 3 + (s + 1) / 2) % 2 ? 0xe2c14a : 0x3f8f6a;
+    block(g, 6.6, 0.12, 1.1, colour, s * 2.9, 13.97, z).rotation.z = -s * Math.atan(4 / 5.8);
+  }
   return g;
 }
 

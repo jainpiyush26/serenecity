@@ -137,7 +137,7 @@ export function temple({ color = 0xf1dcc0, spireColor, base = 0xd8c6a4, w = 9, h
 export function church({ color = 0xcfc3a8, roof = 0x6d7b86, nave = 22, width = 9, h = 11, towers = 2, towerH = 20, spireH = 12, spireColor = 0x6f8a80, trim = CREAM, apse = true, rose = true } = {}) {
   return model((g) => {
     block(g, width, h, nave, color);
-    gable(g, nave, 4, width + 0.6, roof, 0, h);
+    gable(g, nave, 4, width + 0.6, roof, 0, h).rotation.y = Math.PI / 2;
     block(g, width * 1.5, h * 0.7, 5, color, 0, 0, 0).rotation.y = 0;
     gable(g, width * 1.5, 3, 5.4, roof, 0, h * 0.7);
     for (let i = -3; i <= 3; i++) for (const s of [-1, 1]) block(g, 0.35, 4.4, 0.8, trim, s * (width / 2 + 0.2), 2, i * (nave / 8));
